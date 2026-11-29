@@ -1190,7 +1190,7 @@ export async function runDiscovery() {
     }
   };
 
-  const runId = `run-${Date.now()}`;
+  const runId = backendData?.run_id || `run-${Date.now()}`;
   state.runId = runId;
   state.leadBaselines.clear();
   state.selectedLeadId = leads[0]?.id || null;
