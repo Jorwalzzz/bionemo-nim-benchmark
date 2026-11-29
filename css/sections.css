@@ -137,6 +137,15 @@
   opacity: 0;
 }
 
+@supports (anchor-name: --a) {
+  .dumbbell-tooltip[data-anchored="true"] {
+    position-anchor: --dumbbell-active-row;
+    inset-area: top center;
+    position-try-fallbacks: flip-block, flip-inline;
+    margin: 8px;
+  }
+}
+
 .dumbbell-tooltip.is-visible {
   display: block;
   opacity: 1;

@@ -28,9 +28,35 @@
   box-shadow: var(--shadow-surface);
 }
 
+.pose-static-schematic {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  pointer-events: none;
+  color: var(--color-ink-muted);
+}
+
+.pose-lab-stage:has(#molViewer3D.is-ready) .pose-static-schematic {
+  opacity: 0;
+}
+
+.pose-schematic-caption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
 .mol-viewport-canvas {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100% !important;
   height: 100% !important;
   cursor: grab;
@@ -435,11 +461,11 @@
 
 /* Pareto Scatter Plot Card */
 .pareto-scatter-card {
-  background: var(--color-surface-elevated);
+  background: var(--color-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 14px;
-  padding: 1.75rem;
-  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.3);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-surface);
 }
 
 .pareto-svg {
@@ -449,56 +475,67 @@
 }
 
 .pareto-axis-line {
-  stroke: var(--border-hairline);
+  stroke: var(--border-hairline-bright);
 }
 
 .pareto-axis-grid {
-  stroke: rgba(148, 163, 184, 0.08);
+  stroke: var(--border-hairline-bright);
+  stroke-opacity: 0.45;
   stroke-dasharray: 3 3;
 }
 
 .pareto-axis-text {
   font-family: var(--font-mono);
   font-size: 10px;
-  fill: var(--color-ink-muted);
+  fill: var(--color-ink-secondary);
 }
 
 .pareto-curve {
   fill: none;
   stroke: var(--color-signal-green);
-  stroke-width: 2px;
+  stroke-width: 2.25px;
   stroke-dasharray: 4 4;
 }
 
 .pareto-point {
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  stroke: var(--color-canvas);
+  stroke-width: 1.5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pareto-point {
+    transition: transform 180ms var(--ease-precision), filter 180ms var(--ease-precision);
+  }
 }
 
 .pareto-point:hover,
 .pareto-point.highlighted {
   r: 9px !important;
-  filter: drop-shadow(0 0 8px rgba(118, 245, 162, 0.9));
+  filter: drop-shadow(0 0 8px var(--color-signal-green));
 }
 
-/* Drag & Drop CSV / JSON Dropzone */
+/* Compact Inline CSV / JSON Upload Bar */
 .lead-dropzone {
-  margin-top: 2rem;
-  background: var(--color-surface-elevated);
-  border: 1.5px dashed var(--border-hairline);
-  border-radius: 14px;
-  padding: 2.25rem 1.5rem;
+  margin-top: 1.25rem;
+  background: var(--color-surface);
+  border: 1.5px dashed var(--border-hairline-bright);
+  border-radius: 12px;
+  padding: 0.95rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   text-align: center;
   cursor: pointer;
-  transition: all 0.25s ease;
   position: relative;
 }
 
 .lead-dropzone:hover,
 .lead-dropzone.drag-active {
   border-color: var(--color-signal-green);
-  background: rgba(16, 185, 129, 0.05);
-  box-shadow: 0 0 24px rgba(118, 245, 162, 0.15);
+  background: var(--color-signal-green-tint);
 }
 
 .dropzone-input-file {

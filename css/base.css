@@ -419,13 +419,14 @@ table th {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll(root)) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     .nav-progress-hairline {
       display: block;
     }
     .nav-progress-bar {
       animation: readingProgress linear both;
       animation-timeline: scroll(root);
+      animation-range: 0% 100%;
     }
     @keyframes readingProgress {
       from { transform: scaleX(0); }

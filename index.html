@@ -36,29 +36,29 @@
   <script src="./js/theme-init.js"></script>
 
   <!-- Design System Stylesheets -->
-  <link rel="stylesheet" href="./css/tokens.css?v=20261129"/>
-  <link rel="stylesheet" href="./css/base.css?v=20261129"/>
-  <link rel="stylesheet" href="./css/sections.css?v=20261129"/>
-  <link rel="stylesheet" href="./css/pose-lab.css?v=20261129"/>
-  <link rel="stylesheet" href="./css/pipeline-cli.css?v=20261129"/>
+  <link rel="stylesheet" href="./css/tokens.css?v=20261129b"/>
+  <link rel="stylesheet" href="./css/base.css?v=20261129b"/>
+  <link rel="stylesheet" href="./css/sections.css?v=20261129b"/>
+  <link rel="stylesheet" href="./css/pose-lab.css?v=20261129b"/>
+  <link rel="stylesheet" href="./css/pipeline-cli.css?v=20261129b"/>
 
   <!-- Theme Toggle & Copy Helpers -->
-  <script src="./js/theme.js?v=20261129" defer></script>
+  <script src="./js/theme.js?v=20261129b" defer></script>
   <!-- 3Dmol.js WebGL Molecular Engine (Local Vendor with CDN Fallback & SRI) -->
   <script src="./vendor/3Dmol-min.js" integrity="sha384-NM1C3ZcjJAUuea4z5P0F1LXCE0n/gamcTJqFiwNDn4QYgPMSRAcbKj2mWZZYt43t" crossorigin="anonymous" data-fallback-src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
   <!-- Stage B: Telemetry Hydrator, Race Controller, Dumbbell Matrix, and Calculator -->
-  <script src="./js/data-hydrator.js?v=20261129" defer></script>
-  <script src="./js/race-scroll.js?v=20261129" defer></script>
-  <script type="module" src="./js/charts.js?v=20261129"></script>
-  <script type="module" src="./js/hero-switcher.js?v=20261129"></script>
-  <script src="./js/calculator.js?v=20261129" defer></script>
+  <script src="./js/data-hydrator.js?v=20261129b" defer></script>
+  <script src="./js/race-scroll.js?v=20261129b" defer></script>
+  <script type="module" src="./js/charts.js?v=20261129b"></script>
+  <script type="module" src="./js/hero-switcher.js?v=20261129b"></script>
+  <script src="./js/calculator.js?v=20261129b" defer></script>
   <!-- Stage C: 3D Pose Lab, Discovery Studio, and Lead Evaluator -->
-  <script type="module" src="./js/molviewer.js?v=20261129"></script>
+  <script type="module" src="./js/molviewer.js?v=20261129b"></script>
   <script type="module" src="./js/studio.js"></script>
   <script type="module" src="./js/lead-evaluator.js"></script>
   <!-- Stage D: Pipeline Flow Diagram & Two-Pane CLI Builder -->
   <script type="module" src="./js/pipeline.js"></script>
-  <script type="module" src="./js/cli-builder.js?v=20261129"></script>
+  <script type="module" src="./js/cli-builder.js?v=20261129b"></script>
 </head>
 
 <body data-cursor="lab">
@@ -581,6 +581,20 @@
       <!-- Near-Full-Bleed 3D Stage Container -->
       <div class="pose-lab-container">
         <div class="pose-lab-stage">
+          <!-- Theme-Aware Static Molecular Schematic (Eliminates Blank-Black Frame Before WebGL) -->
+          <div id="pose-static-schematic" class="pose-static-schematic" aria-hidden="true">
+            <svg viewBox="0 0 240 160" width="220" height="146" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="120,28 156,48 156,88 120,108 84,88 84,48" stroke="var(--color-signal-green)" stroke-opacity="0.65"/>
+              <polygon points="120,42 144,56 144,82 120,96 96,82 96,56" stroke="var(--color-cold-cyan)" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+              <line x1="156" y1="48" x2="188" y2="34" stroke="var(--color-signal-green)" stroke-opacity="0.7"/>
+              <line x1="84" y1="88" x2="52" y2="104" stroke="var(--color-cold-cyan)" stroke-opacity="0.7"/>
+              <circle cx="188" cy="34" r="5" fill="var(--color-signal-green)"/>
+              <circle cx="52" cy="104" r="5" fill="var(--color-cold-cyan)"/>
+              <circle cx="120" cy="68" r="4" fill="var(--color-ember-cpu)"/>
+            </svg>
+            <span class="pose-schematic-caption">3D Pocket Stage Ready · Lazy WebGL Mount</span>
+          </div>
+
           <!-- 3Dmol WebGL Canvas Container -->
           <div id="molViewer3D" class="mol-viewport-canvas"></div>
 
@@ -1179,9 +1193,23 @@
 
           <!-- Collapsible Code View Pane -->
           <div class="ot2-code-pane">
+            <div class="ot2-deck-summary">
+              <div class="ot2-deck-step">
+                <strong>01 · PLATE LAYOUT</strong>
+                <span>Corning 96-Well (Slot 1) + NEST 15 mL (Slot 3)</span>
+              </div>
+              <div class="ot2-deck-step">
+                <strong>02 · PIPETTE BOUNDS</strong>
+                <span>P300 GEN2 · 25 µL/s viscous DMSO cap</span>
+              </div>
+              <div class="ot2-deck-step">
+                <strong>03 · SAFETY GATE</strong>
+                <span>Illustrative SOP — Dry-run simulation required</span>
+              </div>
+            </div>
             <details>
               <summary class="btn-race-action" style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;margin-bottom:0.75rem;">
-                <span>View Opentrons OT-2 Python Script (API v2.15)</span>
+                <span>Expand OT-2 Python Script (API v2.15)</span>
               </summary>
               <pre id="ot2-protocol-code" class="ot2-code-pre"># =============================================================================
 # UNVALIDATED PROTOCOL WARNING
