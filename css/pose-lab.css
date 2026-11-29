@@ -24,8 +24,8 @@
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--border-hairline);
-  background: radial-gradient(circle at 50% 50%, #0d1527 0%, #05070a 100%);
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+  background: radial-gradient(circle at 50% 50%, var(--color-surface-elevated) 0%, var(--color-canvas) 100%);
+  box-shadow: var(--shadow-surface);
 }
 
 .mol-viewport-canvas {

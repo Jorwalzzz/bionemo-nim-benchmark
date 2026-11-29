@@ -397,7 +397,7 @@ async function init() {
   mobileExitBtn = document.getElementById('btn-mobile-exit-3d');
 
 function getThemeCanvasColor() {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? '#F8FAFC' : '#0B0E14';
+  return document.documentElement.getAttribute('data-theme') === 'light' ? '#F1F5F9' : '#05070A';
 }
 
 let viewerInitialized = false;

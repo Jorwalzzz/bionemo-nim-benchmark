@@ -5,36 +5,38 @@
 
 :root {
   /* -------------------------------------------------------------------------
-     DARK THEME (Default Architectural Palette)
+     DARK THEME — "Obsidian Instrument" (Default Architectural Palette)
      ------------------------------------------------------------------------- */
+  color-scheme: dark;
   --theme-name: "dark";
 
-  /* Canvas & Elevated Interactive Surfaces (Dark Obsidian) */
-  --color-canvas: #0B0E14;
-  --color-surface: #111622;
-  --color-surface-elevated: #171E2E;
-  --color-surface-sunken: #070A0F;
-  --color-surface-glass: rgba(17, 22, 34, 0.88);
-  --color-hud-glass: rgba(11, 14, 20, 0.92);
-  --color-input: #0F1520;
-  --color-code-bg: #080B10;
+  /* Canvas & Elevated Interactive Surfaces */
+  --color-canvas: #05070A;
+  --color-surface: #0B0F17;
+  --color-surface-elevated: #111722;
+  --color-surface-sunken: #030508;
+  --color-surface-glass: rgba(11, 15, 23, 0.88);
+  --color-hud-glass: rgba(11, 15, 23, 0.94);
+  --color-input: #0B0F17;
+  --color-code-bg: #070A10;
   --color-code-ink: #E2E8F0;
-  --color-code-muted: #94A3B8;
+  --color-code-muted: #9AA6B2;
 
   /* Scientific Precision Hairline Borders */
-  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-hairline: rgba(255, 255, 255, 0.09);
   --border-hairline-bright: rgba(255, 255, 255, 0.18);
   --border-hairline-glow: rgba(118, 245, 162, 0.35);
 
   /* High-Contrast Inks (Strictly WCAG AA >= 4.5:1) */
-  --color-ink-primary: #E8EDF2;
+  --color-ink-primary: #F0F6FC;
   --color-ink-secondary: #9AA6B2;
-  --color-ink-muted: #64748B;
-  --color-ink-dim: #3B4654;
+  --color-ink-muted: #8B949E;
+  --color-ink-dim: #64748B;
 
   /* Semantic Precision Accents */
   --color-signal-green: #76F5A2;
   --color-signal-green-bright: #3DDC84;
+  --color-on-signal: #05070A;
   --color-signal-green-tint: rgba(118, 245, 162, 0.12);
   --color-signal-green-dim: rgba(118, 245, 162, 0.12);
   --color-signal-green-border: rgba(118, 245, 162, 0.35);
@@ -58,8 +60,8 @@
   /* Ambient Blooms & Depth Gradients */
   --gradient-nim-flash: linear-gradient(135deg, #76F5A2 0%, #5CE1FF 100%);
   --gradient-ember-crawl: linear-gradient(90deg, #FF8A4C 0%, #F59E0B 100%);
-  --ambient-bloom-primary: radial-gradient(circle 600px at 50% 10%, rgba(118, 245, 162, 0.09), transparent 60%);
-  --ambient-bloom-secondary: radial-gradient(circle 500px at 80% 25%, rgba(92, 225, 255, 0.07), transparent 55%);
+  --ambient-bloom-primary: radial-gradient(circle 600px at 50% 10%, rgba(118, 245, 162, 0.08), transparent 60%);
+  --ambient-bloom-secondary: radial-gradient(circle 500px at 80% 25%, rgba(92, 225, 255, 0.06), transparent 55%);
 
   /* Typography System */
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -76,10 +78,11 @@
   --space-section-gap: clamp(5rem, 12vh, 10rem);
   --space-gutter: clamp(1rem, 4vw, 2.5rem);
 
-  /* Shadows */
-  --shadow-surface: 0 16px 36px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-hairline);
-  --shadow-glass-nav: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-hairline);
-  --shadow-flash: 0 0 40px rgba(118, 245, 162, 0.28);
+  /* Specular Top-Rim & Hairline Elevation (Zero Muddy Black Shadows) */
+  --shadow-rim: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-surface: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px var(--border-hairline);
+  --shadow-glass-nav: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--border-hairline);
+  --shadow-flash: 0 0 32px rgba(118, 245, 162, 0.22);
 
   /* Motion Timing Curve */
   --ease-precision: cubic-bezier(0.16, 1, 0.3, 1);
@@ -89,34 +92,36 @@
 }
 
 /* -----------------------------------------------------------------------------
-   LIGHT THEME (Warm Paper, Specially Designed — Not Merely Inverted)
+   LIGHT THEME — "Editorial Lab Paper" (Specially Calibrated)
    ----------------------------------------------------------------------------- */
 [data-theme="light"] {
+  color-scheme: light;
   --theme-name: "light";
 
-  --color-canvas: #F8FAFC;
+  --color-canvas: #F1F5F9;
   --color-surface: #FFFFFF;
-  --color-surface-elevated: #F1F5F9;
+  --color-surface-elevated: #F8FAFC;
   --color-surface-sunken: #E2E8F0;
-  --color-surface-glass: rgba(255, 255, 255, 0.94);
+  --color-surface-glass: rgba(255, 255, 255, 0.92);
   --color-hud-glass: rgba(255, 255, 255, 0.96);
   --color-input: #FFFFFF;
   --color-code-bg: #0F172A;
   --color-code-ink: #F1F5F9;
   --color-code-muted: #94A3B8;
 
-  --border-hairline: rgba(15, 23, 42, 0.12);
-  --border-hairline-bright: rgba(15, 23, 42, 0.24);
-  --border-hairline-glow: rgba(5, 150, 105, 0.35);
+  --border-hairline: #E2E8F0;
+  --border-hairline-bright: #CBD5E1;
+  --border-hairline-glow: rgba(15, 118, 110, 0.35);
 
   --color-ink-primary: #0F172A;
   --color-ink-secondary: #334155;
   --color-ink-muted: #475569;
   --color-ink-dim: #64748B;
 
-  /* Darkened AA-Safe Accents for Warm Paper */
+  /* Darkened AA-Safe Accents for Editorial Lab Paper */
   --color-signal-green: #0F766E;
-  --color-signal-green-bright: #15803D;
+  --color-signal-green-bright: #0D9488;
+  --color-on-signal: #FFFFFF;
   --color-signal-green-tint: rgba(15, 118, 110, 0.10);
   --color-signal-green-dim: rgba(15, 118, 110, 0.10);
   --color-signal-green-border: rgba(15, 118, 110, 0.32);
@@ -142,9 +147,10 @@
   --ambient-bloom-primary: radial-gradient(circle 600px at 50% 10%, rgba(15, 118, 110, 0.05), transparent 60%);
   --ambient-bloom-secondary: radial-gradient(circle 500px at 80% 25%, rgba(2, 132, 199, 0.04), transparent 55%);
 
-  --shadow-surface: 0 10px 24px -4px rgba(14, 17, 22, 0.06), 0 0 0 1px var(--border-hairline);
-  --shadow-glass-nav: 0 8px 30px rgba(14, 17, 22, 0.08), 0 0 0 1px var(--border-hairline);
-  --shadow-flash: 0 0 30px rgba(15, 118, 110, 0.15);
+  --shadow-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-surface: 0 1px 2px rgba(15, 23, 42, 0.06), 0 0 0 1px var(--border-hairline);
+  --shadow-glass-nav: 0 4px 16px rgba(15, 23, 42, 0.08), 0 0 0 1px var(--border-hairline);
+  --shadow-flash: 0 0 24px rgba(15, 118, 110, 0.14);
 }
 
 /* -----------------------------------------------------------------------------

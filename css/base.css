@@ -192,13 +192,7 @@ table th {
   background: radial-gradient(circle, rgba(255, 138, 76, 0.06), transparent 70%);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-}
+/* Opt-in motion rules reside inside @media (prefers-reduced-motion: no-preference) */
 
 /* -----------------------------------------------------------------------------
    FLOATING GLASS PILL NAVIGATION
@@ -221,6 +215,8 @@ table th {
   align-items: center;
   gap: 8px;
   background: var(--color-surface-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-glass-nav);
   border-radius: 9999px;
@@ -229,7 +225,12 @@ table th {
   width: auto;
   position: relative;
   contain: layout style;
-  transition: border-color var(--dur-fast) var(--ease-precision), box-shadow var(--dur-fast) var(--ease-precision);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pill-nav {
+    transition: border-color var(--dur-fast) var(--ease-precision), box-shadow var(--dur-fast) var(--ease-precision);
+  }
 }
 
 .pill-nav:hover {
@@ -352,7 +353,7 @@ table th {
 
 .btn-nav-cockpit {
   background: var(--color-signal-green);
-  color: #05070A;
+  color: var(--color-on-signal);
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 700;
@@ -362,15 +363,22 @@ table th {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 0 16px rgba(118, 245, 162, 0.35);
-  transition: all var(--dur-fast) var(--ease-precision);
+  box-shadow: var(--shadow-rim);
   white-space: nowrap;
 }
 
 .btn-nav-cockpit:hover {
-  background: #3DDC84;
-  transform: translateY(-1px);
-  box-shadow: 0 0 24px rgba(118, 245, 162, 0.55);
+  background: var(--color-signal-green-bright);
+  box-shadow: var(--shadow-flash);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-nav-cockpit {
+    transition: background-color var(--dur-fast) var(--ease-precision), transform var(--dur-fast) var(--ease-precision), box-shadow var(--dur-fast) var(--ease-precision);
+  }
+  .btn-nav-cockpit:hover {
+    transform: translateY(-1px);
+  }
 }
 
 /* Scroll Progress Hairline Indicator */
@@ -543,7 +551,7 @@ table th {
 
 .btn-hero-primary {
   background: var(--color-signal-green);
-  color: #05070A;
+  color: var(--color-on-signal);
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
@@ -553,14 +561,20 @@ table th {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 0 28px rgba(118, 245, 162, 0.38);
-  transition: all var(--dur-fast) var(--ease-precision);
+  box-shadow: var(--shadow-rim), var(--shadow-flash);
 }
 
 .btn-hero-primary:hover {
-  background: #3DDC84;
-  transform: translateY(-2px);
-  box-shadow: 0 0 36px rgba(118, 245, 162, 0.6);
+  background: var(--color-signal-green-bright);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-hero-primary {
+    transition: background-color var(--dur-fast) var(--ease-precision), transform var(--dur-fast) var(--ease-precision), box-shadow var(--dur-fast) var(--ease-precision);
+  }
+  .btn-hero-primary:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .btn-hero-secondary {

@@ -1,10 +1,10 @@
 :root {
-  --nvidia-green: var(--color-signal-green-bright, #76b900);
-  --cyber-cyan: var(--color-cold-cyan, #00f1fd);
-  --surface-base: var(--color-canvas, #05070a);
-  --surface-card: var(--color-surface, #0b0f14);
-  --surface-elevated: var(--color-surface-elevated, #11171e);
-  --surface-border: var(--border-hairline, #21262d);
+  --nvidia-green: var(--color-signal-green, #76F5A2);
+  --cyber-cyan: var(--color-cold-cyan, #5CE1FF);
+  --surface-base: var(--color-canvas, #05070A);
+  --surface-card: var(--color-surface, #0B0F17);
+  --surface-elevated: var(--color-surface-elevated, #111722);
+  --surface-border: var(--border-hairline, rgba(255, 255, 255, 0.09));
 }
 
 /* Screen reader utility */
@@ -61,14 +61,14 @@ h1, h2, h3, h4, .font-heading { font-family: var(--font-display, 'Space Grotesk'
 .font-mono { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; }
 
 .glass {
-  background: var(--color-surface, #111622);
+  background: var(--color-surface, #0B0F17);
   border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.09));
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+  box-shadow: var(--shadow-surface);
 }
 .glass-bright {
-  background: var(--color-surface-elevated, #171E2E);
-  border: 1px solid rgba(16, 185, 129, 0.28);
-  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.3);
+  background: var(--color-surface-elevated, #111722);
+  border: 1px solid var(--color-signal-green-border, rgba(118, 245, 162, 0.35));
+  box-shadow: var(--shadow-surface);
 }
 
 .glow-green { box-shadow: 0 0 12px rgba(16, 185, 129, 0.16); }
@@ -123,10 +123,11 @@ h1, h2, h3, h4, .font-heading { font-family: var(--font-display, 'Space Grotesk'
 
 /* CTA button */
 .btn-cta {
-  background: linear-gradient(135deg, #76b900, #4a7a00);
-  transition: all 0.2s;
+  background: var(--color-signal-green);
+  color: var(--color-on-signal);
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-rim);
 }
 .btn-cta::after {
   content: '';
@@ -159,7 +160,7 @@ h1, h2, h3, h4, .font-heading { font-family: var(--font-display, 'Space Grotesk'
 .copy-btn:hover { background: rgba(118,185,0,0.2); }
 
 /* Toast */
-.toast { position: fixed; bottom: 24px; right: 24px; background: rgba(118,185,0,0.15); border: 1px solid rgba(118,185,0,0.4); color: var(--nvidia-green); padding: 12px 20px; border-radius: 8px; font-size: 13px; font-weight: 500; z-index: 9999; backdrop-filter: blur(8px); transition: all 0.3s; transform: translateY(0); opacity: 1; }
+.toast { position: fixed; bottom: 24px; right: 24px; background: var(--color-surface-elevated); border: 1px solid var(--color-signal-green-border); color: var(--color-signal-green); padding: 12px 20px; border-radius: 8px; font-size: 13px; font-weight: 500; z-index: 9999; box-shadow: var(--shadow-surface); transform: translateY(0); opacity: 1; }
 .toast.hide { transform: translateY(20px); opacity: 0; pointer-events: none; }
 
 /* Animated bg grid */
@@ -463,15 +464,7 @@ dialog#tourCardModal {
   margin: 0;
 }
 
-/* Accessibility: Respect Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* Opt-in motion rules live inside @media (prefers-reduced-motion: no-preference) */
 
 /* Horizontal-Scroll Binary BRICS Retrosynthesis Tree */
 .retro-tree-wrap {
