@@ -163,7 +163,7 @@ import {
 // Anti-clickjacking / framing sentinel
 if (window.top !== window.self) {
   try {
-    window.top.location = window.self.location;
+    window.top.location.href = window.self.location.href;
   } catch (e) {
     document.documentElement.innerHTML = '';
   }

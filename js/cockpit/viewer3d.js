@@ -454,13 +454,13 @@ export function render3DComplex(pdbText, sdfText, pocketResidues, isEsmfold, pld
 
   // 1. Add Receptor Model (PDB)
   if (pdbText && pdbText.length > 50) {
-    currentTargetPdbText = pdbText;
+    state.currentTargetPdbText = pdbText;
     primaryViewer.addModel(pdbText, "pdb");
     primaryViewer.setStyle({ model: 0 }, { cartoon: { color: 'spectrum', opacity: 0.82 } });
 
     // Highlight Catalytic / Binding Pocket Residues
     if (pocketResidues && pocketResidues.length > 0) {
-      currentTargetPocketResidues = pocketResidues;
+      state.currentTargetPocketResidues = pocketResidues;
       resiNums = pocketResidues.map(r => {
         if (typeof r === 'number') return r;
         const m = String(r).match(/\d+/);
@@ -564,7 +564,7 @@ export function toggle3DSurface() {
   if (primaryViewer) {
     if (is3DSurfaceOn) {
       try {
-        const resiNums = currentTargetPocketResidues.map(r => {
+        const resiNums = (state.currentTargetPocketResidues || []).map(r => {
           if (typeof r === 'number') return r;
           const m = String(r).match(/\d+/);
           return m ? parseInt(m[0], 10) : null;
