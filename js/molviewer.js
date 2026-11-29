@@ -367,6 +367,12 @@ export function resetCamera() {
   }
 }
 
+function getThemeCanvasColor() {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? '#F1F5F9' : '#05070A';
+}
+
+let viewerInitialized = false;
+
 async function init() {
   containerEl = document.getElementById('molViewer3D');
   if (!containerEl) return;
@@ -395,12 +401,6 @@ async function init() {
   btnReset = document.getElementById('btn-pose-reset');
   mobileGuardEl = document.getElementById('mobile-touch-guard');
   mobileExitBtn = document.getElementById('btn-mobile-exit-3d');
-
-function getThemeCanvasColor() {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? '#F1F5F9' : '#05070A';
-}
-
-let viewerInitialized = false;
 
   containerEl.innerHTML = '';
   viewer = $3Dmol.createViewer(containerEl, {
