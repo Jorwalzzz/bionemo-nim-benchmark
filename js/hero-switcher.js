@@ -130,6 +130,8 @@ function deriveHeroMetrics(data) {
       value: `${geomean.toFixed(1)}×`,
       label: 'Geometric Mean Speedup',
       detail: `${arithMean.toFixed(1)}× arithmetic mean across ${benchmarks.length || 5} structural models`,
+      hardware: 'H100 SXM5 · FP16/FP8',
+      parity: 'Cα RMSD 0.38–0.51 Å',
       nimBarLabel: `NIM ${nimCycle.toFixed(2)}s`,
       cpuBarLabel: `CPU ${cpuCycle.toFixed(2)}s`,
       nimRatio: Math.max(0.025, Math.min(1, nimCycle / Math.max(cpuCycle, 0.001))),
@@ -139,6 +141,8 @@ function deriveHeroMetrics(data) {
       value: `${peakSpeedup.toFixed(1)}×`,
       label: `${peakService} Peak`,
       detail: `${peakComplex} (${peakGpu.toFixed(2)}s vs ${peakCpu.toFixed(2)}s CPU)`,
+      hardware: 'H100 SXM5 · TensorRT',
+      parity: peakBench?.output_parity_metric || 'Cα Backbone RMSD = 0.51 Å',
       nimBarLabel: `NIM ${peakGpu.toFixed(2)}s`,
       cpuBarLabel: `CPU ${peakCpu.toFixed(2)}s`,
       nimRatio: Math.max(0.025, Math.min(1, peakGpu / Math.max(peakCpu, 0.001))),
@@ -148,6 +152,8 @@ function deriveHeroMetrics(data) {
       value: `${hoursSaved.toFixed(1)}h`,
       label: 'Saved per 10k Complexes',
       detail: `${computeReduction.toFixed(1)}× total compute reduction (${totalNim10kHours.toFixed(2)}h vs ${totalCpu10kHours.toFixed(1)}h CPU)`,
+      hardware: '16-Core EPYC vs H100',
+      parity: `${cpuCycle.toFixed(2)}s → ${nimCycle.toFixed(2)}s / run`,
       nimBarLabel: `NIM ${totalNim10kHours.toFixed(2)}h`,
       cpuBarLabel: `CPU ${totalCpu10kHours.toFixed(1)}h`,
       nimRatio: Math.max(0.025, Math.min(1, totalNim10kHours / Math.max(totalCpu10kHours, 0.001))),
@@ -162,6 +168,8 @@ function initHeroSwitcher() {
   const valueEl = document.getElementById('heroFocalValue');
   const labelEl = document.getElementById('heroFocalLabel');
   const detailEl = document.getElementById('heroFocalDetail');
+  const hwEl = document.getElementById('heroHardwareVal');
+  const parityEl = document.getElementById('heroParityVal');
   const nimBar = document.getElementById('heroMiniNimBar');
   const cpuBar = document.getElementById('heroMiniCpuBar');
   const nimText = document.getElementById('heroMiniNimText');
@@ -178,6 +186,8 @@ function initHeroSwitcher() {
     valueEl.textContent = view.value;
     if (labelEl) labelEl.textContent = view.label;
     if (detailEl) detailEl.textContent = view.detail;
+    if (hwEl) hwEl.textContent = view.hardware;
+    if (parityEl) parityEl.textContent = view.parity;
     if (nimText) nimText.textContent = view.nimBarLabel;
     if (cpuText) cpuText.textContent = view.cpuBarLabel;
     if (nimBar) nimBar.style.transform = `scaleX(${view.nimRatio.toFixed(4)})`;

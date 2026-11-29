@@ -514,16 +514,60 @@ table th {
 }
 
 .hero-instrument-card {
-  background: var(--color-surface);
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(118, 245, 162, 0.04) 0%, transparent 38%),
+    var(--color-surface);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-surface);
   border-radius: 16px;
-  padding: clamp(1.15rem, 2.5vw, 1.65rem);
+  padding: clamp(1.2rem, 2.5vw, 1.7rem);
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1.05rem;
   text-align: left;
   min-width: 0;
+}
+
+[data-theme="light"] .hero-instrument-card {
+  background:
+    linear-gradient(180deg, rgba(15, 118, 110, 0.03) 0%, transparent 35%),
+    var(--color-surface);
+}
+
+.hero-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.hero-telemetry-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hero-telemetry-key {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+.hero-telemetry-val {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-ink-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .flip-tablist {
