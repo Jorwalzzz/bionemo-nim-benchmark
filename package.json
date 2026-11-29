@@ -4,9 +4,12 @@
   "private": true,
   "description": "Benchmark suite and interactive cockpit for NVIDIA BioNeMo & NIM microservices",
   "scripts": {
-    "build:css": "tailwindcss -i ./input.css -o ./app.min.css --minify"
+    "build:css": "tailwindcss -i ./input.css -o ./app.min.css --minify",
+    "deploy": "cf deploy"
   },
   "devDependencies": {
-    "tailwindcss": "3.4.17"
+    "cf": "^1.0.0-rc.6",
+    "tailwindcss": "3.4.17",
+    "wrangler": "^4.169.1"
   }
 }
