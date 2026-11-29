@@ -102,7 +102,7 @@ def test_light_mode_contrast_zero_custom_cursor_and_mobile_overflow(static_site_
             page.wait_for_timeout(200)
         assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
         body_bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
-        assert body_bg in ("rgb(248, 250, 252)", "rgb(246, 245, 241)")
+        assert body_bg in ("rgb(241, 245, 249)", "rgb(248, 250, 252)", "rgb(246, 245, 241)")
 
         # 2. Cockpit page (cockpit.html) light mode + 390x844 zero overflow
         cpage = browser.new_page(viewport={"width": 390, "height": 844})

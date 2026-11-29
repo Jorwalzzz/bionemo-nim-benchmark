@@ -9,7 +9,7 @@
    ========================================================================== */
 .stage-section {
   position: relative;
-  padding: 6rem 1.5rem;
+  padding: clamp(3.5rem, 6vw, 5.5rem) 1.5rem;
   max-width: 1280px;
   margin: 0 auto;
   border-bottom: 1px solid var(--border-hairline);
@@ -84,6 +84,7 @@
    Section 01: Pinned Scroll-Scrubbed "Time Collapsing" Race
    ========================================================================== */
 .workload-pills-wrap {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -91,15 +92,17 @@
 }
 
 .workload-pill-btn {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  min-height: 40px;
   padding: 0.4rem 0.75rem;
-  border-radius: 9999px;
-  background: var(--color-surface-sunken);
+  border-radius: 7px;
+  background: transparent;
   color: var(--color-ink-muted);
   border: 1px solid var(--border-hairline);
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -110,20 +113,63 @@
   border-color: var(--color-ink-secondary);
 }
 
-.workload-pill-btn.active {
-  background: var(--color-surface-elevated);
+.workload-pill-btn.active,
+.workload-pill-btn[aria-selected="true"] {
   color: var(--color-signal-green);
   border-color: var(--color-signal-green);
-  box-shadow: 0 0 12px rgba(118, 245, 162, 0.15);
+}
+
+/* Accessible @starting-style Dumbbell Chart Tooltip (Zero Card Blur) */
+.dumbbell-tooltip {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-signal-green);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-surface);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--color-ink-primary);
+  max-width: min(320px, calc(100vw - 24px));
+  display: none;
+  opacity: 0;
+}
+
+@supports (anchor-name: --a) {
+  .dumbbell-tooltip[data-anchored="true"] {
+    position-anchor: --dumbbell-active-row;
+    inset-area: top center;
+    position-try-fallbacks: flip-block, flip-inline;
+    margin: 8px;
+  }
+}
+
+.dumbbell-tooltip.is-visible {
+  display: block;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dumbbell-tooltip {
+    transition: opacity 160ms var(--ease-precision), transform 160ms var(--ease-precision), display 160ms allow-discrete;
+  }
+  @starting-style {
+    .dumbbell-tooltip.is-visible {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
 }
 
 .race-stage-card {
-  background: var(--color-surface-elevated);
+  background: var(--color-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 14px;
   padding: 1.75rem;
   position: relative;
-  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-surface);
 }
 
 @media (max-width: 640px) {
@@ -256,9 +302,9 @@
 }
 
 .tag-cpu {
-  background: rgba(255, 138, 76, 0.2);
-  color: #FF8A4C;
-  border: 1px solid rgba(255, 138, 76, 0.4);
+  background: var(--color-ember-cpu-tint);
+  color: var(--color-ember-cpu);
+  border: 1px solid var(--color-ember-cpu-border);
 }
 
 .tag-gpu {
@@ -403,12 +449,12 @@
 }
 
 .dumbbell-card {
-  background: var(--color-surface-elevated);
+  background: var(--color-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 14px;
   padding: 2rem 1.75rem;
   margin-bottom: 2.5rem;
-  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-surface);
 }
 
 @media (max-width: 640px) {
@@ -690,11 +736,11 @@
    Section 03: Campaign Scale Calculator
    ========================================================================== */
 .calc-card {
-  background: var(--color-surface-elevated);
+  background: var(--color-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 14px;
   padding: 2rem 1.75rem;
-  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-surface);
 }
 
 .calc-controls-grid {

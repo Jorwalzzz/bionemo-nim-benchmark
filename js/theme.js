@@ -91,28 +91,35 @@
       }
     }
 
-    var progressBar = document.getElementById('navProgressBar');
-    if (progressBar) {
-      var scrollTicking = false;
-      var syncScrollProgress = function () {
-        scrollTicking = false;
-        var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-        var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        var ratio = height > 0 ? winScroll / height : 0;
-        var clamped = Math.min(1, Math.max(0, ratio));
-        progressBar.style.transform = 'scaleX(' + clamped.toFixed(4) + ')';
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links .nav-link[href^="#"]'));
+    if (navLinks.length > 0 && typeof IntersectionObserver !== 'undefined') {
+      var sectionMap = new Map();
+      navLinks.forEach(function (link) {
+        var id = (link.getAttribute('href') || '').slice(1);
+        var sec = id ? document.getElementById(id) : null;
+        if (sec) sectionMap.set(sec, link);
+      });
+      var setActiveNav = function (activeLink) {
+        navLinks.forEach(function (link) {
+          var isMatch = link === activeLink;
+          link.classList.toggle('is-active', isMatch);
+          link.classList.toggle('active', isMatch);
+          if (isMatch) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
       };
-      window.addEventListener(
-        'scroll',
-        function () {
-          if (!scrollTicking) {
-            scrollTicking = true;
-            window.requestAnimationFrame(syncScrollProgress);
+      var spyObserver = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            var matched = sectionMap.get(entries[i].target);
+            if (matched) setActiveNav(matched);
+            break;
           }
-        },
-        { passive: true }
-      );
-      syncScrollProgress();
+        }
+      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 });
+      sectionMap.forEach(function (_link, sec) {
+        spyObserver.observe(sec);
+      });
     }
 
     var syncVisibilityClass = function () {

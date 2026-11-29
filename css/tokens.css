@@ -3,63 +3,72 @@
    Creative Direction: "Time Collapsing" (32.4s CPU Ember -> 0.55s NIM Flash)
    ============================================================================= */
 
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
 :root {
   /* -------------------------------------------------------------------------
-     DARK THEME (Default Architectural Palette)
+     DUAL-CRAFT TOKENS — "Obsidian Instrument" (Dark) & "Editorial Lab Paper" (Light)
+     Driven by CSS light-dark() + explicit color-scheme toggle on :root
      ------------------------------------------------------------------------- */
+  color-scheme: dark;
   --theme-name: "dark";
 
-  /* Canvas & Elevated Interactive Surfaces (Dark Obsidian) */
-  --color-canvas: #0B0E14;
-  --color-surface: #111622;
-  --color-surface-elevated: #171E2E;
-  --color-surface-sunken: #070A0F;
-  --color-surface-glass: rgba(17, 22, 34, 0.88);
-  --color-hud-glass: rgba(11, 14, 20, 0.92);
-  --color-input: #0F1520;
-  --color-code-bg: #080B10;
-  --color-code-ink: #E2E8F0;
-  --color-code-muted: #94A3B8;
+  /* Canvas & Elevated Interactive Surfaces */
+  --color-canvas: light-dark(#F1F5F9, #05070A);
+  --color-surface: light-dark(#FFFFFF, #0B0F17);
+  --color-surface-elevated: light-dark(#F8FAFC, #111722);
+  --color-surface-sunken: light-dark(#E2E8F0, #030508);
+  --color-surface-glass: light-dark(rgba(255, 255, 255, 0.92), rgba(11, 15, 23, 0.88));
+  --color-hud-glass: light-dark(rgba(255, 255, 255, 0.96), rgba(11, 15, 23, 0.94));
+  --color-input: light-dark(#FFFFFF, #0B0F17);
+  --color-code-bg: light-dark(#F8FAFC, #0B1018);
+  --color-code-ink: light-dark(#0F172A, #E2E8F0);
+  --color-code-muted: light-dark(#475569, #9AA6B2);
+  --color-code-bin: light-dark(#0369A1, #5CE1FF);
+  --color-code-flag: light-dark(#B45309, #F59E0B);
+  --color-code-pre: light-dark(#0F766E, #A7F3D0);
 
   /* Scientific Precision Hairline Borders */
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-hairline-bright: rgba(255, 255, 255, 0.18);
-  --border-hairline-glow: rgba(118, 245, 162, 0.35);
+  --border-hairline: light-dark(#E2E8F0, rgba(255, 255, 255, 0.09));
+  --border-hairline-bright: light-dark(#CBD5E1, rgba(255, 255, 255, 0.18));
+  --border-hairline-glow: light-dark(rgba(15, 118, 110, 0.35), rgba(118, 245, 162, 0.35));
 
   /* High-Contrast Inks (Strictly WCAG AA >= 4.5:1) */
-  --color-ink-primary: #E8EDF2;
-  --color-ink-secondary: #9AA6B2;
-  --color-ink-muted: #64748B;
-  --color-ink-dim: #3B4654;
+  --color-ink-primary: light-dark(#0F172A, #F0F6FC);
+  --color-ink-secondary: light-dark(#334155, #9AA6B2);
+  --color-ink-muted: light-dark(#475569, #8B949E);
+  --color-ink-dim: light-dark(#64748B, #64748B);
 
   /* Semantic Precision Accents */
-  --color-signal-green: #76F5A2;
-  --color-signal-green-bright: #3DDC84;
-  --color-signal-green-tint: rgba(118, 245, 162, 0.12);
-  --color-signal-green-dim: rgba(118, 245, 162, 0.12);
-  --color-signal-green-border: rgba(118, 245, 162, 0.35);
+  --color-signal-green: light-dark(#0F766E, #76F5A2);
+  --color-signal-green-bright: light-dark(#0D9488, #3DDC84);
+  --color-on-signal: light-dark(#FFFFFF, #05070A);
+  --color-signal-green-tint: light-dark(rgba(15, 118, 110, 0.10), rgba(118, 245, 162, 0.12));
+  --color-signal-green-dim: light-dark(rgba(15, 118, 110, 0.10), rgba(118, 245, 162, 0.12));
+  --color-signal-green-border: light-dark(rgba(15, 118, 110, 0.32), rgba(118, 245, 162, 0.35));
 
-  --color-cold-cyan: #5CE1FF;
-  --color-cold-cyan-bright: #38BDF8;
-  --color-cold-cyan-tint: rgba(92, 225, 255, 0.12);
-  --color-cold-cyan-border: rgba(92, 225, 255, 0.35);
+  --color-cold-cyan: light-dark(#0284C7, #5CE1FF);
+  --color-cold-cyan-bright: light-dark(#0369A1, #38BDF8);
+  --color-cold-cyan-tint: light-dark(rgba(2, 132, 199, 0.08), rgba(92, 225, 255, 0.12));
+  --color-cold-cyan-border: light-dark(rgba(2, 132, 199, 0.30), rgba(92, 225, 255, 0.35));
 
-  --color-ember-cpu: #FF8A4C;
-  --color-ember-cpu-tint: rgba(255, 138, 76, 0.14);
-  --color-ember-cpu-border: rgba(255, 138, 76, 0.35);
+  --color-ember-cpu: light-dark(#D9531E, #FF8A4C);
+  --color-ember-cpu-tint: light-dark(rgba(217, 83, 30, 0.08), rgba(255, 138, 76, 0.14));
+  --color-ember-cpu-border: light-dark(rgba(217, 83, 30, 0.30), rgba(255, 138, 76, 0.35));
 
-  --color-amber-warn: #F59E0B;
-  --color-amber-warn-tint: rgba(245, 158, 11, 0.12);
-  --color-amber-warn-border: rgba(245, 158, 11, 0.35);
+  --color-amber-warn: light-dark(#B45309, #F59E0B);
+  --color-amber-warn-tint: light-dark(rgba(180, 83, 9, 0.08), rgba(245, 158, 11, 0.12));
+  --color-amber-warn-border: light-dark(rgba(180, 83, 9, 0.30), rgba(245, 158, 11, 0.35));
 
-  --color-crimson-fail: #EF4444;
-  --color-crimson-fail-tint: rgba(239, 68, 68, 0.12);
+  --color-crimson-fail: light-dark(#DC2626, #EF4444);
+  --color-crimson-fail-tint: light-dark(rgba(220, 38, 38, 0.08), rgba(239, 68, 68, 0.12));
 
   /* Ambient Blooms & Depth Gradients */
-  --gradient-nim-flash: linear-gradient(135deg, #76F5A2 0%, #5CE1FF 100%);
-  --gradient-ember-crawl: linear-gradient(90deg, #FF8A4C 0%, #F59E0B 100%);
-  --ambient-bloom-primary: radial-gradient(circle 600px at 50% 10%, rgba(118, 245, 162, 0.09), transparent 60%);
-  --ambient-bloom-secondary: radial-gradient(circle 500px at 80% 25%, rgba(92, 225, 255, 0.07), transparent 55%);
+  --gradient-nim-flash: linear-gradient(135deg, var(--color-signal-green) 0%, var(--color-cold-cyan) 100%);
+  --gradient-ember-crawl: linear-gradient(90deg, var(--color-ember-cpu) 0%, var(--color-amber-warn) 100%);
+  --ambient-bloom-primary: radial-gradient(circle 600px at 50% 10%, light-dark(rgba(15, 118, 110, 0.05), rgba(118, 245, 162, 0.08)), transparent 60%);
+  --ambient-bloom-secondary: radial-gradient(circle 500px at 80% 25%, light-dark(rgba(2, 132, 199, 0.04), rgba(92, 225, 255, 0.06)), transparent 55%);
 
   /* Typography System */
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -67,19 +76,20 @@
   --font-body: var(--font-sans);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Scale Contrast (Dramatic Ratios) */
+  /* Scale Contrast */
   --text-hero-numeral: clamp(5rem, 12vw, 11rem);
   --text-section-title: clamp(2.25rem, 5vw, 4.5rem);
   --text-subhead: clamp(1.1rem, 2vw, 1.35rem);
 
   /* Spacing Scale */
-  --space-section-gap: clamp(5rem, 12vh, 10rem);
+  --space-section-gap: clamp(3.5rem, 6vw, 5.5rem);
   --space-gutter: clamp(1rem, 4vw, 2.5rem);
 
-  /* Shadows */
-  --shadow-surface: 0 16px 36px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-hairline);
-  --shadow-glass-nav: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-hairline);
-  --shadow-flash: 0 0 40px rgba(118, 245, 162, 0.28);
+  /* Specular Top-Rim & Hairline Elevation */
+  --shadow-rim: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.06));
+  --shadow-surface: light-dark(0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.06)), 0 0 0 1px var(--border-hairline);
+  --shadow-glass-nav: light-dark(0 4px 16px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08) 0 8px 24px rgba(0, 0, 0, 0.45)), 0 0 0 1px var(--border-hairline);
+  --shadow-flash: 0 0 28px light-dark(rgba(15, 118, 110, 0.14), rgba(118, 245, 162, 0.22));
 
   /* Motion Timing Curve */
   --ease-precision: cubic-bezier(0.16, 1, 0.3, 1);
@@ -88,63 +98,10 @@
   --dur-slow: 750ms;
 }
 
-/* -----------------------------------------------------------------------------
-   LIGHT THEME (Warm Paper, Specially Designed — Not Merely Inverted)
-   ----------------------------------------------------------------------------- */
-[data-theme="light"] {
+:root[data-theme="light"] {
+  color-scheme: light;
   --theme-name: "light";
-
-  --color-canvas: #F8FAFC;
-  --color-surface: #FFFFFF;
-  --color-surface-elevated: #F1F5F9;
-  --color-surface-sunken: #E2E8F0;
-  --color-surface-glass: rgba(255, 255, 255, 0.94);
-  --color-hud-glass: rgba(255, 255, 255, 0.96);
-  --color-input: #FFFFFF;
-  --color-code-bg: #0F172A;
-  --color-code-ink: #F1F5F9;
-  --color-code-muted: #94A3B8;
-
-  --border-hairline: rgba(15, 23, 42, 0.12);
-  --border-hairline-bright: rgba(15, 23, 42, 0.24);
-  --border-hairline-glow: rgba(5, 150, 105, 0.35);
-
-  --color-ink-primary: #0F172A;
-  --color-ink-secondary: #334155;
-  --color-ink-muted: #475569;
-  --color-ink-dim: #64748B;
-
-  /* Darkened AA-Safe Accents for Warm Paper */
-  --color-signal-green: #0F766E;
-  --color-signal-green-bright: #15803D;
-  --color-signal-green-tint: rgba(15, 118, 110, 0.10);
-  --color-signal-green-dim: rgba(15, 118, 110, 0.10);
-  --color-signal-green-border: rgba(15, 118, 110, 0.32);
-
-  --color-cold-cyan: #0284C7;
-  --color-cold-cyan-bright: #0369A1;
-  --color-cold-cyan-tint: rgba(2, 132, 199, 0.08);
-  --color-cold-cyan-border: rgba(2, 132, 199, 0.30);
-
-  --color-ember-cpu: #D9531E;
-  --color-ember-cpu-tint: rgba(217, 83, 30, 0.08);
-  --color-ember-cpu-border: rgba(217, 83, 30, 0.30);
-
-  --color-amber-warn: #B45309;
-  --color-amber-warn-tint: rgba(180, 83, 9, 0.08);
-  --color-amber-warn-border: rgba(180, 83, 9, 0.30);
-
-  --color-crimson-fail: #DC2626;
-  --color-crimson-fail-tint: rgba(220, 38, 38, 0.08);
-
-  --gradient-nim-flash: linear-gradient(135deg, #0F766E 0%, #0284C7 100%);
-  --gradient-ember-crawl: linear-gradient(90deg, #D9531E 0%, #B45309 100%);
-  --ambient-bloom-primary: radial-gradient(circle 600px at 50% 10%, rgba(15, 118, 110, 0.05), transparent 60%);
-  --ambient-bloom-secondary: radial-gradient(circle 500px at 80% 25%, rgba(2, 132, 199, 0.04), transparent 55%);
-
-  --shadow-surface: 0 10px 24px -4px rgba(14, 17, 22, 0.06), 0 0 0 1px var(--border-hairline);
-  --shadow-glass-nav: 0 8px 30px rgba(14, 17, 22, 0.08), 0 0 0 1px var(--border-hairline);
-  --shadow-flash: 0 0 30px rgba(15, 118, 110, 0.15);
+}
 }
 
 /* -----------------------------------------------------------------------------

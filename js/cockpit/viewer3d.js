@@ -308,7 +308,7 @@ export function selectDockedPose(poseIndex, options = {}) {
 }
 
 function getThemeViewerBg() {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? '#F8FAFC' : '#0B0E14';
+  return document.documentElement.getAttribute('data-theme') === 'light' ? '#F1F5F9' : '#05070A';
 }
 
 if (typeof window !== 'undefined' && !window.__bionemoCockpitViewerThemeBound) {
