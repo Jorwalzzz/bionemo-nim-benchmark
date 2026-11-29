@@ -50,6 +50,7 @@
   <script src="./js/data-hydrator.js" defer></script>
   <script src="./js/race-scroll.js" defer></script>
   <script type="module" src="./js/charts.js"></script>
+  <script type="module" src="./js/hero-switcher.js"></script>
   <script src="./js/calculator.js" defer></script>
   <!-- Stage C: 3D Pose Lab, Discovery Studio, and Lead Evaluator -->
   <script type="module" src="./js/molviewer.js"></script>
@@ -127,55 +128,74 @@
   <!-- HERO BENCHMARK OVERVIEW -->
   <section id="hero" class="hero-stage">
     <div class="hero-grid-bg" aria-hidden="true"></div>
-    <div class="hero-content">
-      <!-- Eyebrow Badge -->
-      <div class="hero-eyebrow">
-        <span class="badge-measured">MEASURED H100 SXM5 VS. AMD EPYC 7763</span>
-        <span class="badge-measured">SUITE v2.3.0</span>
+    <div class="hero-grid">
+      <!-- Left Column: Editorial Value Proposition & Actions -->
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="badge-measured">MEASURED H100 SXM5 VS. AMD EPYC 7763</span>
+          <span class="badge-measured">SUITE v2.3.0</span>
+        </div>
+
+        <h1 class="hero-headline">
+          GPU-Accelerated Biomolecular Inference Benchmark.
+        </h1>
+
+        <p class="hero-subhead">
+          Empirical runtime performance profiling, atomic coordinate fidelity, and multi-agent lead optimization across NVIDIA BioNeMo NIM microservices running on TensorRT FP16/FP8 kernels.
+        </p>
+
+        <div class="hero-actions">
+          <a href="./cockpit.html" class="btn-hero-primary">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>Launch Discovery Cockpit</span>
+          </a>
+          <a href="#pose-lab" class="btn-hero-secondary">
+            <span>Jump to 3D Pose Lab</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+          </a>
+        </div>
+
+        <button type="button" class="hero-terminal-pill" data-action="copy-hero-terminal" title="Click to copy repository clone command" aria-label="Terminal command: git clone repository">
+          <span class="text-slate-500">$</span>
+          <span class="hero-terminal-cmd">git clone https://github.com/Jorwalzzz/bionemo-nim-benchmark.git</span>
+          <svg class="hero-terminal-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </button>
       </div>
 
-      <!-- 54.8x Focal Metric -->
-      <div class="hero-metric-wrap">
-        <div class="hero-54x tabular-nums">54.8×</div>
-      </div>
+      <!-- Right Column: Zero-WebGL Telemetry Instrument Card -->
+      <aside class="hero-instrument-card" aria-label="Live Benchmark Telemetry Summary">
+        <div class="hero-switcher-tabs flip-tablist" id="heroSwitcherTabs" role="tablist" aria-label="Headline benchmark metric">
+          <span class="flip-pill-indicator" id="heroSwitcherIndicator" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tab-hero-geomean" aria-selected="true" tabindex="0" data-metric="geomean" class="hero-switcher-tab active">Geomean Speedup</button>
+          <button type="button" role="tab" id="tab-hero-peak" aria-selected="false" tabindex="-1" data-metric="peak" class="hero-switcher-tab">Peak Target</button>
+          <button type="button" role="tab" id="tab-hero-savings" aria-selected="false" tabindex="-1" data-metric="savings" class="hero-switcher-tab">10k Savings</button>
+        </div>
 
-      <!-- Empirical Metric Caption -->
-      <div class="hero-metric-caption">
-        <span>PER-MODEL ARITHMETIC MEAN SPEEDUP</span>
-        <span>•</span>
-        <span class="tabular-nums">54.1× GEOMEAN</span>
-        <span>•</span>
-        <span>PINNED CPU BASELINE</span>
-      </div>
+        <div class="hero-instrument-readout" role="tabpanel" aria-live="polite">
+          <div id="heroFocalValue" class="hero-54x tabular-nums">54.1×</div>
+          <div id="heroFocalLabel" class="hero-focal-label">Geometric Mean Speedup</div>
+          <div id="heroFocalDetail" class="hero-focal-detail">54.8× arithmetic mean across 5 structural models</div>
+        </div>
 
-      <!-- Primary Headline -->
-      <h1 class="hero-headline">
-        GPU-Accelerated Biomolecular Inference Benchmark.
-      </h1>
+        <div class="hero-mini-chart" aria-label="NIM versus CPU latency comparison">
+          <svg class="hero-mini-svg" viewBox="0 0 320 56" role="img" aria-label="NIM vs CPU latency proportion bars">
+            <rect x="0" y="6" width="320" height="10" rx="5" class="hero-mini-track"/>
+            <rect id="heroMiniNimBar" x="0" y="6" width="320" height="10" rx="5" class="hero-mini-bar-nim" style="transform: scaleX(0.025);"/>
+            <rect x="0" y="34" width="320" height="10" rx="5" class="hero-mini-track"/>
+            <rect id="heroMiniCpuBar" x="0" y="34" width="320" height="10" rx="5" class="hero-mini-bar-cpu" style="transform: scaleX(1);"/>
+          </svg>
+          <div class="hero-mini-legend tabular-nums">
+            <span id="heroMiniNimText" class="hero-mini-nim-text">NIM 0.55s</span>
+            <span id="heroMiniCpuText" class="hero-mini-cpu-text">CPU 32.40s</span>
+          </div>
+        </div>
 
-      <!-- Informative Subhead -->
-      <p class="hero-subhead">
-        Empirical runtime performance profiling, atomic coordinate fidelity, and multi-agent lead optimization across NVIDIA BioNeMo NIM microservices running on TensorRT FP16/FP8 kernels.
-      </p>
-
-      <!-- Magnetic CTAs -->
-      <div class="hero-actions">
-        <a href="./cockpit.html" class="btn-hero-primary">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          <span>Launch Agentic Cockpit</span>
-        </a>
-        <a href="#benchmarks" class="btn-hero-secondary">
-          <span>Explore Benchmark Suite</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-        </a>
-      </div>
-
-      <!-- Tactile Terminal Pill -->
-      <button type="button" class="hero-terminal-pill" data-action="copy-hero-terminal" title="Click to copy repository clone command" aria-label="Terminal command: git clone repository">
-        <span class="text-slate-500">$</span>
-        <span class="hero-terminal-cmd">git clone https://github.com/Jorwalzzz/bionemo-nim-benchmark.git</span>
-        <svg class="hero-terminal-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-      </button>
+        <div class="hero-instrument-provenance">
+          <span>Measured NIM vs CPU baseline</span>
+          <span>·</span>
+          <code>results/benchmark_summary.json</code>
+        </div>
+      </aside>
     </div>
   </section>
 
