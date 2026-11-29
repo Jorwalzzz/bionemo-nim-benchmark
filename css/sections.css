@@ -84,6 +84,7 @@
    Section 01: Pinned Scroll-Scrubbed "Time Collapsing" Race
    ========================================================================== */
 .workload-pills-wrap {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -91,15 +92,17 @@
 }
 
 .workload-pill-btn {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  min-height: 40px;
   padding: 0.4rem 0.75rem;
-  border-radius: 9999px;
-  background: var(--color-surface-sunken);
+  border-radius: 7px;
+  background: transparent;
   color: var(--color-ink-muted);
   border: 1px solid var(--border-hairline);
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -110,11 +113,45 @@
   border-color: var(--color-ink-secondary);
 }
 
-.workload-pill-btn.active {
-  background: var(--color-surface-elevated);
+.workload-pill-btn.active,
+.workload-pill-btn[aria-selected="true"] {
   color: var(--color-signal-green);
   border-color: var(--color-signal-green);
-  box-shadow: 0 0 12px rgba(118, 245, 162, 0.15);
+}
+
+/* Accessible @starting-style Dumbbell Chart Tooltip (Zero Card Blur) */
+.dumbbell-tooltip {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-signal-green);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-surface);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--color-ink-primary);
+  max-width: min(320px, calc(100vw - 24px));
+  display: none;
+  opacity: 0;
+}
+
+.dumbbell-tooltip.is-visible {
+  display: block;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dumbbell-tooltip {
+    transition: opacity 160ms var(--ease-precision), transform 160ms var(--ease-precision), display 160ms allow-discrete;
+  }
+  @starting-style {
+    .dumbbell-tooltip.is-visible {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
 }
 
 .race-stage-card {

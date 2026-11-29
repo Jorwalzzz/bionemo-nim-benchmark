@@ -296,7 +296,8 @@ table th {
   background-color: var(--border-hairline);
 }
 
-.nav-link.active {
+.nav-link.active,
+.nav-link.is-active {
   color: var(--color-signal-green);
   background-color: var(--color-signal-green-tint);
   font-weight: 600;
@@ -381,13 +382,14 @@ table th {
   }
 }
 
-/* Scroll Progress Hairline Indicator */
+/* Pure-CSS Scroll Progress Hairline Indicator (Zero JS Scroll Listeners) */
 .nav-progress-hairline {
+  display: none;
   position: absolute;
   bottom: 0;
   left: 20px;
   right: 20px;
-  height: 1.5px;
+  height: 2px;
   background: rgba(255, 255, 255, 0.04);
   border-radius: 1px;
   overflow: hidden;
@@ -399,7 +401,22 @@ table th {
   background: var(--gradient-nim-flash);
   transform-origin: left center;
   transform: scaleX(0);
-  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root)) {
+    .nav-progress-hairline {
+      display: block;
+    }
+    .nav-progress-bar {
+      animation: readingProgress linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes readingProgress {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+  }
 }
 
 /* -----------------------------------------------------------------------------

@@ -214,6 +214,14 @@ function initHeroSwitcher() {
       })
       .catch(() => {});
   }
+  const racePills = document.getElementById('race-pills');
+  const raceIndicator = document.getElementById('racePillsIndicator');
+  if (racePills && raceIndicator) {
+    bindFlipTabIndicator(racePills, raceIndicator, {
+      selector: '.workload-pill-btn',
+      activeClass: 'active'
+    });
+  }
 }
 
 if (document.readyState === 'loading') {

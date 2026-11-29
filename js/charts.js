@@ -151,23 +151,11 @@ import { escapeHtml, toCsvCell, downloadBlob } from './shared/dom-utils.js';
     if (!tooltipEl) {
       tooltipEl = document.createElement('div');
       tooltipEl.className = 'dumbbell-tooltip';
-      tooltipEl.style.cssText = `
-        position: fixed;
-        z-index: 1000;
-        pointer-events: none;
-        background: var(--color-surface-elevated);
-        border: 1px solid var(--color-signal-green);
-        border-radius: 8px;
-        padding: 0.75rem 1rem;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-        font-family: var(--font-body);
-        font-size: 0.8rem;
-        color: var(--color-ink-primary);
-        display: none;
-        max-width: 320px;
-        backdrop-filter: blur(10px);
-      `;
+      tooltipEl.setAttribute('role', 'tooltip');
       document.body.appendChild(tooltipEl);
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') hideChartTooltip();
+      });
     }
   }
 
@@ -191,20 +179,21 @@ import { escapeHtml, toCsvCell, downloadBlob } from './shared/dom-utils.js';
         Output Parity: ${escapeHtml(item.output_parity_metric)}
       </div>
     `;
-    tooltipEl.style.display = 'block';
+    tooltipEl.classList.add('is-visible');
     positionChartTooltip(e);
   }
 
   function positionChartTooltip(e) {
     if (!tooltipEl) return;
-    const x = e.clientX + 15;
-    const y = e.clientY + 15;
-    tooltipEl.style.left = `${Math.min(window.innerWidth - 340, x)}px`;
+    const tipWidth = Math.min(320, Math.max(220, window.innerWidth - 24));
+    const x = Math.max(12, Math.min(window.innerWidth - tipWidth - 12, e.clientX + 12));
+    const y = Math.max(12, Math.min(window.innerHeight - 160, e.clientY + 12));
+    tooltipEl.style.left = `${x}px`;
     tooltipEl.style.top = `${y}px`;
   }
 
   function hideChartTooltip() {
-    if (tooltipEl) tooltipEl.style.display = 'none';
+    if (tooltipEl) tooltipEl.classList.remove('is-visible');
   }
 
   /**

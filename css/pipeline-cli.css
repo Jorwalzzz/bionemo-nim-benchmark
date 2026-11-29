@@ -586,3 +586,22 @@
 .citation-item strong {
   color: var(--color-ink-secondary);
 }
+
+.cmd-diff-highlight {
+  background: var(--color-signal-green-tint);
+  border-radius: 4px;
+  padding: 0 3px;
+  outline: 1px solid var(--color-signal-green-border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cmd-diff-highlight {
+    transition: background-color 350ms var(--ease-precision), outline-color 350ms var(--ease-precision);
+  }
+  @starting-style {
+    .cmd-diff-highlight {
+      background: rgba(118, 245, 162, 0.35);
+      outline-color: var(--color-signal-green);
+    }
+  }
+}

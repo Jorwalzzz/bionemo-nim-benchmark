@@ -36,29 +36,29 @@
   <script src="./js/theme-init.js"></script>
 
   <!-- Design System Stylesheets -->
-  <link rel="stylesheet" href="./css/tokens.css"/>
-  <link rel="stylesheet" href="./css/base.css"/>
-  <link rel="stylesheet" href="./css/sections.css"/>
-  <link rel="stylesheet" href="./css/pose-lab.css"/>
-  <link rel="stylesheet" href="./css/pipeline-cli.css"/>
+  <link rel="stylesheet" href="./css/tokens.css?v=20261129"/>
+  <link rel="stylesheet" href="./css/base.css?v=20261129"/>
+  <link rel="stylesheet" href="./css/sections.css?v=20261129"/>
+  <link rel="stylesheet" href="./css/pose-lab.css?v=20261129"/>
+  <link rel="stylesheet" href="./css/pipeline-cli.css?v=20261129"/>
 
   <!-- Theme Toggle & Copy Helpers -->
-  <script src="./js/theme.js" defer></script>
+  <script src="./js/theme.js?v=20261129" defer></script>
   <!-- 3Dmol.js WebGL Molecular Engine (Local Vendor with CDN Fallback & SRI) -->
   <script src="./vendor/3Dmol-min.js" integrity="sha384-NM1C3ZcjJAUuea4z5P0F1LXCE0n/gamcTJqFiwNDn4QYgPMSRAcbKj2mWZZYt43t" crossorigin="anonymous" data-fallback-src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
   <!-- Stage B: Telemetry Hydrator, Race Controller, Dumbbell Matrix, and Calculator -->
-  <script src="./js/data-hydrator.js" defer></script>
-  <script src="./js/race-scroll.js" defer></script>
-  <script type="module" src="./js/charts.js"></script>
-  <script type="module" src="./js/hero-switcher.js"></script>
-  <script src="./js/calculator.js" defer></script>
+  <script src="./js/data-hydrator.js?v=20261129" defer></script>
+  <script src="./js/race-scroll.js?v=20261129" defer></script>
+  <script type="module" src="./js/charts.js?v=20261129"></script>
+  <script type="module" src="./js/hero-switcher.js?v=20261129"></script>
+  <script src="./js/calculator.js?v=20261129" defer></script>
   <!-- Stage C: 3D Pose Lab, Discovery Studio, and Lead Evaluator -->
-  <script type="module" src="./js/molviewer.js"></script>
+  <script type="module" src="./js/molviewer.js?v=20261129"></script>
   <script type="module" src="./js/studio.js"></script>
   <script type="module" src="./js/lead-evaluator.js"></script>
   <!-- Stage D: Pipeline Flow Diagram & Two-Pane CLI Builder -->
   <script type="module" src="./js/pipeline.js"></script>
-  <script type="module" src="./js/cli-builder.js"></script>
+  <script type="module" src="./js/cli-builder.js?v=20261129"></script>
 </head>
 
 <body data-cursor="lab">
@@ -249,12 +249,13 @@
           <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--color-ink-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">
             Select Target Workload
           </div>
-          <div id="race-pills" class="workload-pills-wrap">
-            <button type="button" class="workload-pill-btn active" data-workload="diffdock" title="DiffDock on BCR-ABL1 Kinase (2HYY)">DiffDock (2HYY)</button>
-            <button type="button" class="workload-pill-btn" data-workload="esmfold" title="ESMFold on DHFR (1DHF)">ESMFold (1DHF)</button>
-            <button type="button" class="workload-pill-btn" data-workload="esm2" title="ESM-2 650M on Ubiquitin (1UBQ)">ESM-2 (1UBQ)</button>
-            <button type="button" class="workload-pill-btn" data-workload="molmim" title="MolMIM 70M on EGFR (1M17)">MolMIM (1M17)</button>
-            <button type="button" class="workload-pill-btn" data-workload="openfold" title="OpenFold on SARS-CoV-2 RdRp (7BV2)">OpenFold (7BV2)</button>
+          <div id="race-pills" class="workload-pills-wrap flip-tablist" role="tablist" aria-label="Target workload race selector">
+            <span class="flip-pill-indicator" id="racePillsIndicator" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" tabindex="0" class="workload-pill-btn active" data-workload="diffdock" title="DiffDock on BCR-ABL1 Kinase (2HYY)">DiffDock (2HYY)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="workload-pill-btn" data-workload="esmfold" title="ESMFold on DHFR (1DHF)">ESMFold (1DHF)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="workload-pill-btn" data-workload="esm2" title="ESM-2 650M on Ubiquitin (1UBQ)">ESM-2 (1UBQ)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="workload-pill-btn" data-workload="molmim" title="MolMIM 70M on EGFR (1M17)">MolMIM (1M17)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="workload-pill-btn" data-workload="openfold" title="OpenFold on SARS-CoV-2 RdRp (7BV2)">OpenFold (7BV2)</button>
           </div>
 
           <div style="font-size:0.8rem;color:var(--color-ink-secondary);line-height:1.5;margin-top:1rem;">

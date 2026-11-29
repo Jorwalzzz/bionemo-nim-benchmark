@@ -47,24 +47,32 @@ import { escapeHtml, copyToClipboard } from './shared/dom-utils.js';
     return cmd;
   }
 
+  let prevSnapshot = null;
+
+  function wrapDiff(key, markup) {
+    const changed = prevSnapshot && prevSnapshot[key] !== state[key];
+    return changed ? `<span class="cmd-diff-highlight">${markup}</span>` : markup;
+  }
+
   function updateTerminalView() {
     if (!terminalCodeEl) return;
 
     let html = `<span class="cmd-bin">python run_benchmark.py</span> \\\n`;
-    html += `  <span class="cmd-flag">--endpoint</span> <span class="cmd-val">"${escapeHtml(state.endpoint)}"</span> \\\n`;
-    html += `  <span class="cmd-flag">--target</span> <span class="cmd-val">${escapeHtml(state.target)}</span> \\\n`;
-    html += `  <span class="cmd-flag">--poses</span> <span class="cmd-val">${escapeHtml(state.poses)}</span> \\\n`;
-    html += `  <span class="cmd-flag">--batch-size</span> <span class="cmd-val">${escapeHtml(state.batchSize)}</span> \\\n`;
-    html += `  <span class="cmd-flag">--output-format</span> <span class="cmd-val">${escapeHtml(state.outputFormat)}</span>`;
+    html += `  ${wrapDiff('endpoint', `<span class="cmd-flag">--endpoint</span> <span class="cmd-val">"${escapeHtml(state.endpoint)}"</span>`)} \\\n`;
+    html += `  ${wrapDiff('target', `<span class="cmd-flag">--target</span> <span class="cmd-val">${escapeHtml(state.target)}</span>`)} \\\n`;
+    html += `  ${wrapDiff('poses', `<span class="cmd-flag">--poses</span> <span class="cmd-val">${escapeHtml(state.poses)}</span>`)} \\\n`;
+    html += `  ${wrapDiff('batchSize', `<span class="cmd-flag">--batch-size</span> <span class="cmd-val">${escapeHtml(state.batchSize)}</span>`)} \\\n`;
+    html += `  ${wrapDiff('outputFormat', `<span class="cmd-flag">--output-format</span> <span class="cmd-val">${escapeHtml(state.outputFormat)}</span>`)}`;
 
     if (state.admetFilter) {
-      html += ` \\\n  <span class="cmd-flag">--admet-filter</span>`;
+      html += ` \\\n  ${wrapDiff('admetFilter', `<span class="cmd-flag">--admet-filter</span>`)}`;
     }
     if (state.mock) {
-      html += ` \\\n  <span class="cmd-flag">--mock</span>`;
+      html += ` \\\n  ${wrapDiff('mock', `<span class="cmd-flag">--mock</span>`)}`;
     }
 
     terminalCodeEl.innerHTML = html;
+    prevSnapshot = { ...state };
   }
 
   function applyPreset(presetKey) {
