@@ -356,7 +356,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  border-bottom: 1px solid var(--border-hairline);
   padding-bottom: 0.75rem;
 }
 
@@ -379,13 +379,13 @@
   font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.6;
-  color: #E2E8F0;
+  color: var(--color-code-ink);
   word-break: break-all;
   white-space: pre-wrap;
 }
 
-.cmd-bin { color: #5CE1FF; font-weight: 700; }
-.cmd-flag { color: #F59E0B; }
+.cmd-bin { color: var(--color-code-bin); font-weight: 700; }
+.cmd-flag { color: var(--color-code-flag); }
 .cmd-val { color: var(--color-signal-green); }
 
 /* ==========================================================================
@@ -436,11 +436,11 @@
 
 /* OT-2 Wet-Lab Section */
 .ot2-card {
-  background: var(--color-surface-elevated);
+  background: var(--color-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-surface);
   margin-bottom: 3.5rem;
 }
 
@@ -459,6 +459,7 @@
   display: grid;
   grid-template-columns: 4fr 8fr;
   gap: 0;
+  align-items: start;
 }
 
 @media (max-width: 1024px) {
@@ -485,13 +486,46 @@
 .ot2-code-pane {
   padding: 1.75rem;
   background: var(--color-code-bg);
+  color: var(--color-code-ink);
   position: relative;
+  height: auto;
+  align-self: start;
+}
+
+.ot2-deck-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+  .ot2-deck-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ot2-deck-step {
+  background: var(--color-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-secondary);
+}
+
+.ot2-deck-step strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-signal-green);
+  margin-bottom: 0.25rem;
 }
 
 .ot2-code-pre {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: #A7F3D0;
+  color: var(--color-code-pre);
   line-height: 1.6;
   overflow-x: auto;
   max-height: 420px;

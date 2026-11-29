@@ -9,7 +9,7 @@
    ========================================================================== */
 .stage-section {
   position: relative;
-  padding: 6rem 1.5rem;
+  padding: clamp(3.5rem, 6vw, 5.5rem) 1.5rem;
   max-width: 1280px;
   margin: 0 auto;
   border-bottom: 1px solid var(--border-hairline);

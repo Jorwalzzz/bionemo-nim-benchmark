@@ -7,6 +7,15 @@
   --surface-border: var(--border-hairline, rgba(255, 255, 255, 0.09));
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  header.sticky {
+    view-transition-name: site-nav;
+  }
+}
+
 /* Screen reader utility */
 .sr-only {
   position: absolute !important;

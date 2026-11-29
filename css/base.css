@@ -12,11 +12,24 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .pill-nav {
+    view-transition-name: site-nav;
+  }
+  .nav-brand-mark {
+    view-transition-name: brand-mark;
+  }
 }
 
 body {
@@ -76,10 +89,12 @@ h1, h2, h3, h4, .font-display {
   font-weight: 700;
   color: var(--color-ink-primary);
   line-height: 1.08;
+  text-wrap: balance;
 }
 
 p, .font-sans {
   font-family: var(--font-sans);
+  text-wrap: pretty;
 }
 
 /* Strict Tabular Numerals for Scientific Precision */
@@ -768,8 +783,8 @@ table th {
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
-  padding: 12px 26px;
-  border-radius: 9999px;
+  padding: 12px 24px;
+  border-radius: 9px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -797,13 +812,13 @@ table th {
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 9999px;
+  padding: 12px 22px;
+  border-radius: 9px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: all var(--dur-fast) var(--ease-precision);
+  transition: border-color var(--dur-fast) var(--ease-precision), background-color var(--dur-fast) var(--ease-precision);
 }
 
 .btn-hero-secondary:hover {
